@@ -188,7 +188,7 @@ export const projects: Project[] = [
       "Recovery validated with fault injection and a crash fuzzer (500 crashes per CI build), plus ASan and TSan in CI.",
     ],
     tags: ["C++", "B+Tree", "WAL", "Concurrency", "GitHub Actions"],
-    links: { code: "https://github.com/AltamashZahid" }, // TODO: repo URL
+    links: { code: "https://github.com/AltamashZahid/persist_KV" },
   },
   {
     slug: "deribit-engine",
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       "Lock-free SPSC tick recorder (112 ns per call, 0 drops live) with replay at 300K msg/s; market-data server sustains 100K msg/s across 1,000 clients.",
     ],
     tags: ["C++20", "WebSockets", "JSON-RPC", "Lock-free", "Linux"],
-    links: { code: "https://github.com/AltamashZahid" }, // TODO: repo URL
+    links: { code: "https://github.com/AltamashZahid/C-Deribit-Engine" },
   },
   {
     slug: "p2p-share",
@@ -218,7 +218,7 @@ export const projects: Project[] = [
       "Zero-knowledge AES-256-GCM encryption, with the key carried in the link fragment.",
     ],
     tags: ["C++17", "WebRTC", "OpenSSL", "CMake"],
-    links: { code: "https://github.com/AltamashZahid" }, // TODO: repo URL
+    links: { code: "https://github.com/AltamashZahid/p2p-share-files" },
   },
   {
     slug: "pinch",
