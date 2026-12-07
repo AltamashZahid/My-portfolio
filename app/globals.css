@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One accent colour. Values are space-separated RGB so Tailwind opacity modifiers work. */
+:root {
+  --bg: 246 244 239;
+  --fg: 22 21 19;
+  --muted: 96 93 86;
+  --line: 221 216 205;
+  --card: 255 255 255;
+  --accent: 196 58 22;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 13 13 11;
+  --fg: 237 234 227;
+  --muted: 152 148 139;
+  --line: 44 42 38;
+  --card: 21 21 19;
+  --accent: 255 112 67;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.16em];
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-fg text-bg hover:bg-accent hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-fg hover:border-fg;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-[0.72rem] text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-card transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-fg/40;
+  }
+  .link-underline {
+    @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
