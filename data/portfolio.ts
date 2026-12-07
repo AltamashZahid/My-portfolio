@@ -51,7 +51,8 @@ export const site = {
   title: "Altamash Zahid — Low-latency C++ & Systems Engineer",
   description:
     "Final-year ECE student at IIT Roorkee building low-latency systems in C++: storage engines, trading infrastructure and P2P networking.",
-  url: "https://altamashzahid.github.io", // your GitHub Pages URL
+  // GitHub Pages URL; the base path (e.g. /My-portfolio) is added automatically at build time.
+  url: `https://altamashzahid.github.io${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`,
   locale: "en_IN",
   avatar: "/avatar.svg", // TODO: drop your photo in /public (e.g. avatar.jpg) and update this path
   email: "altamash4172@gmail.com",

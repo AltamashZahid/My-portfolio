@@ -59,10 +59,7 @@ npm run preview      # serve ./out to check the production build
 
 ### Deploying from a project repo instead
 
-If you'd rather use a repo like `github.com/AltamashZahid/portfolio` (served at `/portfolio`):
-
-- In `.github/workflows/deploy.yml`, uncomment the `env:` block on the build step and set `NEXT_PUBLIC_BASE_PATH: /portfolio`.
-- Set `site.url` in `data/portfolio.ts` to `https://altamashzahid.github.io/portfolio`.
+Any other repo name works too, e.g. `github.com/AltamashZahid/My-portfolio` → `https://altamashzahid.github.io/My-portfolio/`. The workflow derives the base path from the repo name automatically, and `site.url` follows it, so nothing needs editing. To build a project-repo version locally: `NEXT_PUBLIC_BASE_PATH=/My-portfolio npm run build`.
 
 ### Custom domain (optional)
 
