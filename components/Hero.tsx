@@ -1,4 +1,5 @@
 import { hero, site } from "@/data/portfolio";
+import { asset } from "@/lib/asset";
 import { ArrowRight, MailIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
@@ -13,18 +14,32 @@ export function Hero() {
         </p>
       </Reveal>
 
-      <Reveal delay={80}>
-        <h1
-          id="hero-title"
-          className="mt-6 font-display text-[clamp(3.25rem,12vw,9.5rem)] font-medium leading-[0.92] tracking-[-0.035em]"
-        >
-          <span className="block">{first}</span>
-          <span className="block">
-            {rest.join(" ")}
-            <span className="text-accent">.</span>
-          </span>
-        </h1>
-      </Reveal>
+      <div className="mt-6 flex items-end justify-between gap-6">
+        <Reveal delay={80}>
+          <h1
+            id="hero-title"
+            className="font-display text-[clamp(2.75rem,8.5vw,6.75rem)] font-medium leading-[0.95] tracking-[-0.03em]"
+          >
+            <span className="block">{first}</span>
+            <span className="block">
+              {rest.join(" ")}
+              <span className="text-accent">.</span>
+            </span>
+          </h1>
+        </Reveal>
+        <Reveal delay={140} className="shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset(site.portrait)}
+            alt={`Portrait of ${site.name}`}
+            width={480}
+            height={600}
+            fetchPriority="high"
+            className="w-24 rounded-2xl border border-line object-cover sm:w-36 md:w-48 lg:w-56"
+            style={{ aspectRatio: "4 / 5" }}
+          />
+        </Reveal>
+      </div>
 
       <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-[12rem_1fr] md:gap-8">
         <div className="hidden md:block" aria-hidden="true" />

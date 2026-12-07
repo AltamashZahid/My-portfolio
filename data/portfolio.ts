@@ -54,7 +54,8 @@ export const site = {
   // GitHub Pages URL; the base path (e.g. /My-portfolio) is added automatically at build time.
   url: `https://altamashzahid.github.io${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}`,
   locale: "en_IN",
-  avatar: "/avatar.svg", // TODO: drop your photo in /public (e.g. avatar.jpg) and update this path
+  avatar: "/avatar.jpg", // square photo: nav, contact section, favicon
+  portrait: "/portrait.jpg", // 4:5 photo shown next to the name in the hero
   email: "altamash4172@gmail.com",
   resume: "/resume.pdf",
   twitterHandle: "", // optional, e.g. "@handle"

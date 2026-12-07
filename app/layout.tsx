@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   alternates: { canonical: `${site.url}/` },
-  icons: { icon: asset(site.avatar), apple: asset(site.avatar) },
+  icons: { icon: asset(site.avatar), apple: asset("/apple-touch-icon.png") },
   openGraph: {
     type: "website",
     locale: site.locale,
